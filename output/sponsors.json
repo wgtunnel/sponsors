@@ -70,22 +70,24 @@
       "id": "liberapay-yogaskung"
     },
     {
-      "name": "~1535182",
+      "name": "Liberapay patron",
       "login": "~1535182",
       "avatarUrl": "",
       "url": "https://liberapay.com/~1535182",
       "tier": "Supporter",
       "provider": "liberapay",
-      "id": "liberapay-~1535182"
+      "id": "liberapay-~1535182",
+      "anonymous": true
     },
     {
-      "name": "~1926611",
+      "name": "Liberapay patron",
       "login": "~1926611",
       "avatarUrl": "",
       "url": "https://liberapay.com/~1926611",
       "tier": "Supporter",
       "provider": "liberapay",
-      "id": "liberapay-~1926611"
+      "id": "liberapay-~1926611",
+      "anonymous": true
     },
     {
       "name": "Alexandre Rousseau",
@@ -115,13 +117,14 @@
       "id": "liberapay-~1890771"
     },
     {
-      "name": "~1922274",
+      "name": "Liberapay patron",
       "login": "~1922274",
       "avatarUrl": "",
       "url": "https://liberapay.com/~1922274",
       "tier": "Supporter",
       "provider": "liberapay",
-      "id": "liberapay-~1922274"
+      "id": "liberapay-~1922274",
+      "anonymous": true
     },
     {
       "name": "Hayden",
