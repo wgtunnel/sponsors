@@ -79,7 +79,10 @@ export default {
       data.type === 'Tip' ||
       data.type === 'Donation' ||
       (data.type === 'Subscription' && data.is_first_subscription_payment)
-    if (!counts || !data.kofi_transaction_id) return new Response('OK')
+    if (!counts || !data.kofi_transaction_id) {
+      console.log(`ignored: type=${data.type} transaction=${Boolean(data.kofi_transaction_id)}`)
+      return new Response('OK')
+    }
 
     let token
     try {
@@ -102,6 +105,7 @@ export default {
         },
       }),
     })
+    console.log(`forwarded: type=${data.type} status=${res.status}`)
     // A failure makes Ko-fi see an error, so the payment isn't silently lost.
     return res.ok ? new Response('OK') : new Response('Forwarding failed', { status: 502 })
   },
