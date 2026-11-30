@@ -1,0 +1,70 @@
+name: Sponsors
+
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - sponsorkit.config.js
+      - logos.json
+      - 'logos/**'
+      - package.json
+      - package-lock.json
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sponsors
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Generate sponsors
+        run: npm run build
+        env:
+          SPONSORKIT_GITHUB_TOKEN: ${{ secrets.SPONSORS_READ_TOKEN }}
+
+      - name: Commit changes
+        id: commit
+        run: |
+          git add output
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: update sponsors"
+          git pull --rebase
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Create app token
+        if: steps.commit.outputs.changed == 'true'
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ secrets.WGTUNNEL_BOT_CLIENT_ID }}
+          private-key: ${{ secrets.WGTUNNEL_BOT_PRIVATE_KEY }}
+          owner: wgtunnel
+          repositories: website
+
+      - name: Rebuild website
+        if: steps.commit.outputs.changed == 'true'
+        run: gh api repos/wgtunnel/website/dispatches -f event_type=sponsors-updated
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}

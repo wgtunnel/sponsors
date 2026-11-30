@@ -1,0 +1,50 @@
+name: Feature funding
+
+on:
+  repository_dispatch:
+    types: [funding-command, kofi-payment]
+
+permissions:
+  contents: write
+
+# One event at a time, so funding.json never has two writers.
+concurrency:
+  group: funding
+  cancel-in-progress: false
+
+jobs:
+  handle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Create app token
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ secrets.WGTUNNEL_BOT_CLIENT_ID }}
+          private-key: ${{ secrets.WGTUNNEL_BOT_PRIVATE_KEY }}
+          owner: wgtunnel
+          repositories: android,desktop,core
+
+      # The event payload is read from GITHUB_EVENT_PATH, so it never appears in the log.
+      - name: Handle event
+        run: node scripts/funding.mjs
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          SPONSORS_READ_TOKEN: ${{ secrets.SPONSORS_READ_TOKEN }}
+          FUNDING_SALT: ${{ secrets.FUNDING_SALT }}
+
+      - name: Commit changes
+        run: |
+          git add funding/funding.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: update feature funding"
+          git pull --rebase
+          git push

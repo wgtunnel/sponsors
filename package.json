@@ -1,0 +1,14 @@
+{
+  "name": "wgtunnel-sponsors",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "build": "sponsorkit --force"
+  },
+  "devDependencies": {
+    "sponsorkit": "19.0.0"
+  }
+}

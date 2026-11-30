@@ -1,0 +1,7 @@
+name = "wgtunnel-kofi"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# Secrets (set with `npx wrangler secret put <NAME>`):
+#   KOFI_VERIFICATION_TOKEN  from https://ko-fi.com/manage/webhooks
+#   GITHUB_DISPATCH_TOKEN    fine-grained token for wgtunnel/sponsors, Contents: read and write
