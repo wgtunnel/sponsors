@@ -5,5 +5,13 @@
       "commentId": 7272445855
     }
   },
-  "payments": {}
+  "payments": {
+    "7bd239f507144ec8b3ec0815": {
+      "source": "kofi",
+      "amount": 150,
+      "currency": "USD",
+      "issue": null,
+      "at": "2026-11-30T18:45:58Z"
+    }
+  }
 }
