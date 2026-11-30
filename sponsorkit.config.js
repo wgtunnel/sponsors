@@ -29,7 +29,8 @@ export default defineConfig({
   width: 800,
 
   replaceAvatars: [(s) => logos[s.sponsor.login]?.logo && `${RAW}/${logos[s.sponsor.login].logo}`],
-  replaceLinks: [(s) => logos[s.sponsor.login]?.url],
+  // Top Sponsors link to their website rather than their GitHub profile.
+  replaceLinks: [(s) => logos[s.sponsor.login]?.url || (s.monthlyDollars >= 100 && s.sponsor.websiteUrl)],
 
   // Avatars in the READMEs start at Backer; Supporters are listed by name on the website.
   filter: (s) => isMonthly(s) && s.monthlyDollars >= 10,
