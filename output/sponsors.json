@@ -1,0 +1,52 @@
+{
+  "tiers": [
+    "Top Sponsor",
+    "Sponsor",
+    "Backer",
+    "Supporter"
+  ],
+  "sponsors": [
+    {
+      "name": "BlancVPN",
+      "login": "blancvpn",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/230174247?v=4",
+      "url": "https://github.com/blancvpn",
+      "tier": "Top Sponsor"
+    },
+    {
+      "name": "Robert",
+      "login": "zarlock81",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/214733280?u=d3785b3162af20008ec22da445a30d6ae5ef0fc0&v=4",
+      "url": "https://github.com/zarlock81",
+      "tier": "Supporter"
+    },
+    {
+      "name": "Terry Hardie",
+      "login": "thardie",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/4107299?u=7e54a680d6edfe39438246fc7522bd3bf8b87e02&v=4",
+      "url": "https://github.com/thardie",
+      "tier": "Supporter"
+    },
+    {
+      "name": "SilmorSenedlen",
+      "login": "SilmorSenedlen",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/6761903?u=5b898d11a4bb8c800782944175f92f74578ae0f6&v=4",
+      "url": "https://github.com/SilmorSenedlen",
+      "tier": "Supporter"
+    },
+    {
+      "name": "Lukas",
+      "login": "itsAllDigital",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/41647499?v=4",
+      "url": "https://github.com/itsAllDigital",
+      "tier": "Supporter"
+    },
+    {
+      "name": "eddy",
+      "login": "eddyhub",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/5797611?v=4",
+      "url": "https://github.com/eddyhub",
+      "tier": "Supporter"
+    }
+  ]
+}
