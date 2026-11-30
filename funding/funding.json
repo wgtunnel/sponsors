@@ -1,4 +1,9 @@
 {
-  "issues": {},
+  "issues": {
+    "android#1613": {
+      "goal": 50,
+      "commentId": 7272445855
+    }
+  },
   "payments": {}
 }
