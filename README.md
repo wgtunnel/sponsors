@@ -12,7 +12,7 @@ Sponsor data and feature funding for [WG Tunnel](https://wgtunnel.com).
 
 WG Tunnel is free and open source, built and maintained by one developer. You can support it on [GitHub Sponsors](https://github.com/sponsors/zaneschepke), [Ko-fi](https://ko-fi.com/zaneschepke) or [Liberapay](https://liberapay.com/zaneschepke).
 
-Monthly GitHub sponsors are recognized automatically, if their sponsorship is public:
+Monthly GitHub sponsors and Liberapay patrons are recognized automatically, if their support is public. Every public Liberapay patron is listed at least as a Supporter:
 
 | Tier | Recognition |
 |---|---|
@@ -36,7 +36,7 @@ Funding totals are public. Who paid, and how much each person gave, are not.
 
 ## How it works
 
-- `sponsors.yml` runs daily with [sponsorkit](https://github.com/made-in-common/sponsorkit) and commits `output/sponsors.svg` (for READMEs) and `output/sponsors.json` (for the website and release notes). When either changes, it triggers a website rebuild.
+- `sponsors.yml` runs daily with [sponsorkit](https://github.com/made-in-common/sponsorkit), reading GitHub Sponsors and public Liberapay patrons, and commits `output/sponsors.svg` (for READMEs) and `output/sponsors.json` (for the website and release notes). When either changes, it triggers a website rebuild.
 - `funding.yml` handles feature-funding events and keeps `funding/funding.json`, the issue labels and the issue status comments in sync. Sponsors and payments are stored only as salted hashes.
 - `kofi-worker/` is a Cloudflare Worker that receives Ko-fi webhooks and forwards the payment ID, amount and referenced issue. It never forwards names, emails or messages.
 - `top-sponsors.mjs` keeps the `TOP-SPONSORS` block in each app README current, through a bot pull request.

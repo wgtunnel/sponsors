@@ -16,9 +16,9 @@ const escape = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').r
 const links = sponsors
   .filter((s) => s.tier === 'Top Sponsor')
   .map((s) => {
-    const logo = logos[s.login]?.logo
+    const logo = s.provider === 'github' ? logos[s.login]?.logo : undefined
     // A sent logo is used as-is (often a wide wordmark); otherwise the rounded avatar.
-    const src = logo ? `${RAW}/${logo}` : `${RAW}/output/top/${s.login.toLowerCase()}.svg`
+    const src = logo ? `${RAW}/${logo}` : `${RAW}/output/top/${s.id}.svg`
     const height = logo ? 48 : 64
     return `<a href="${escape(s.url)}"><img src="${escape(src)}" alt="${escape(s.name)}" height="${height}" /></a>`
   })
