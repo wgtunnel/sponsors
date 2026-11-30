@@ -11,42 +11,153 @@
       "login": "blancvpn",
       "avatarUrl": "https://avatars.githubusercontent.com/u/230174247?v=4",
       "url": "https://getblancvpn.com",
-      "tier": "Top Sponsor"
+      "tier": "Top Sponsor",
+      "provider": "github",
+      "id": "blancvpn"
     },
     {
       "name": "Robert",
       "login": "zarlock81",
       "avatarUrl": "https://avatars.githubusercontent.com/u/214733280?u=d3785b3162af20008ec22da445a30d6ae5ef0fc0&v=4",
       "url": "https://github.com/zarlock81",
-      "tier": "Supporter"
+      "tier": "Supporter",
+      "provider": "github",
+      "id": "zarlock81"
     },
     {
       "name": "Terry Hardie",
       "login": "thardie",
       "avatarUrl": "https://avatars.githubusercontent.com/u/4107299?u=7e54a680d6edfe39438246fc7522bd3bf8b87e02&v=4",
       "url": "https://github.com/thardie",
-      "tier": "Supporter"
+      "tier": "Supporter",
+      "provider": "github",
+      "id": "thardie"
     },
     {
       "name": "SilmorSenedlen",
       "login": "SilmorSenedlen",
       "avatarUrl": "https://avatars.githubusercontent.com/u/6761903?u=5b898d11a4bb8c800782944175f92f74578ae0f6&v=4",
       "url": "https://github.com/SilmorSenedlen",
-      "tier": "Supporter"
+      "tier": "Supporter",
+      "provider": "github",
+      "id": "silmorsenedlen"
     },
     {
       "name": "Lukas",
       "login": "itsAllDigital",
       "avatarUrl": "https://avatars.githubusercontent.com/u/41647499?v=4",
       "url": "https://github.com/itsAllDigital",
-      "tier": "Supporter"
+      "tier": "Supporter",
+      "provider": "github",
+      "id": "itsalldigital"
+    },
+    {
+      "name": "cephalopod",
+      "login": "cephalopod",
+      "avatarUrl": "",
+      "url": "https://liberapay.com/cephalopod",
+      "tier": "Supporter",
+      "provider": "liberapay",
+      "id": "liberapay-cephalopod"
+    },
+    {
+      "name": "yogaskung",
+      "login": "yogaskung",
+      "avatarUrl": "",
+      "url": "https://liberapay.com/yogaskung",
+      "tier": "Supporter",
+      "provider": "liberapay",
+      "id": "liberapay-yogaskung"
+    },
+    {
+      "name": "~1535182",
+      "login": "~1535182",
+      "avatarUrl": "",
+      "url": "https://liberapay.com/~1535182",
+      "tier": "Supporter",
+      "provider": "liberapay",
+      "id": "liberapay-~1535182"
+    },
+    {
+      "name": "~1926611",
+      "login": "~1926611",
+      "avatarUrl": "",
+      "url": "https://liberapay.com/~1926611",
+      "tier": "Supporter",
+      "provider": "liberapay",
+      "id": "liberapay-~1926611"
+    },
+    {
+      "name": "Alexandre Rousseau",
+      "login": "alexandre_rousseau",
+      "avatarUrl": "https://seccdn.libravatar.org/avatar/1e883075771cdd4deb4538f1f4c1eaf9?s=160&d=404&=1",
+      "url": "https://liberapay.com/alexandre_rousseau",
+      "tier": "Supporter",
+      "provider": "liberapay",
+      "id": "liberapay-alexandre_rousseau"
+    },
+    {
+      "name": "Sam Pavot",
+      "login": "SamPavot",
+      "avatarUrl": "https://seccdn.libravatar.org/avatar/4096b347bcbacb128dfa2b66db7e334c?s=160&d=404",
+      "url": "https://liberapay.com/SamPavot",
+      "tier": "Supporter",
+      "provider": "liberapay",
+      "id": "liberapay-sampavot"
+    },
+    {
+      "name": "akiro",
+      "login": "~1890771",
+      "avatarUrl": "",
+      "url": "https://liberapay.com/~1890771",
+      "tier": "Supporter",
+      "provider": "liberapay",
+      "id": "liberapay-~1890771"
+    },
+    {
+      "name": "~1922274",
+      "login": "~1922274",
+      "avatarUrl": "",
+      "url": "https://liberapay.com/~1922274",
+      "tier": "Supporter",
+      "provider": "liberapay",
+      "id": "liberapay-~1922274"
+    },
+    {
+      "name": "Hayden",
+      "login": "HammyCheesy",
+      "avatarUrl": "https://seccdn.libravatar.org/avatar/00f5edc8d33fb0d6bd22813cea910180?s=160&d=404&=1",
+      "url": "https://liberapay.com/HammyCheesy",
+      "tier": "Supporter",
+      "provider": "liberapay",
+      "id": "liberapay-hammycheesy"
     },
     {
       "name": "eddy",
       "login": "eddyhub",
       "avatarUrl": "https://avatars.githubusercontent.com/u/5797611?v=4",
       "url": "https://github.com/eddyhub",
-      "tier": "Supporter"
+      "tier": "Supporter",
+      "provider": "github",
+      "id": "eddyhub"
+    },
+    {
+      "name": "Sebastian Spaeth",
+      "login": "spaetz",
+      "avatarUrl": "https://seccdn.libravatar.org/avatar/278e1af65e82993efd0ba7bbbacf6435?s=160&d=404&=1",
+      "url": "https://liberapay.com/spaetz",
+      "tier": "Supporter",
+      "provider": "liberapay",
+      "id": "liberapay-spaetz"
+    },
+    {
+      "name": "CoffeeFish",
+      "login": "CoffeeFish",
+      "avatarUrl": "",
+      "url": "https://liberapay.com/CoffeeFish",
+      "tier": "Supporter",
+      "provider": "liberapay",
+      "id": "liberapay-coffeefish"
     }
   ]
 }
