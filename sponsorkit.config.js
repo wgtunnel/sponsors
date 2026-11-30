@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { defineConfig, tierPresets } from 'sponsorkit'
 
 const RAW = 'https://raw.githubusercontent.com/wgtunnel/sponsors/master'
@@ -17,6 +17,13 @@ const TIERS = [
 const tierOf = (dollars) => TIERS.find((t) => dollars >= t.min)?.name
 const isMonthly = (s) => !s.isOneTime && s.monthlyDollars > 0
 const isPublic = (s) => s.privacyLevel !== 'PRIVATE'
+
+// A rounded, self-contained avatar for the hand-maintained Top Sponsors block in the READMEs.
+const roundedAvatar = (buffer) => `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  <clipPath id="c"><rect width="120" height="120" rx="24"/></clipPath>
+  <image width="120" height="120" clip-path="url(#c)" href="data:image/webp;base64,${buffer.toString('base64')}"/>
+</svg>
+`
 
 export default defineConfig({
   github: { login: 'zaneschepke', type: 'user' },
@@ -52,6 +59,13 @@ export default defineConfig({
         tier: tierOf(s.monthlyDollars),
       }))
     mkdirSync('output', { recursive: true })
+    rmSync('output/top', { recursive: true, force: true })
+    mkdirSync('output/top', { recursive: true })
+    for (const s of sponsors) {
+      if (isPublic(s) && isMonthly(s) && s.monthlyDollars >= 100 && s.sponsor.avatarBuffer) {
+        writeFileSync(`output/top/${s.sponsor.login.toLowerCase()}.svg`, roundedAvatar(s.sponsor.avatarBuffer))
+      }
+    }
     writeFileSync(
       'output/sponsors.json',
       `${JSON.stringify({ tiers: TIERS.map((t) => t.name), sponsors: list }, null, 2)}\n`,

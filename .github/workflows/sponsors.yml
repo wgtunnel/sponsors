@@ -68,3 +68,50 @@ jobs:
         run: gh api repos/wgtunnel/website/dispatches -f event_type=sponsors-updated
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
+
+  # Keeps the Top Sponsors block in each app README current. android and desktop require
+  # pull requests with signed commits, so changes arrive as a bot pull request to merge.
+  top-sponsors:
+    needs: update
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        repo: [android, desktop, core]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: master
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Create app token
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ secrets.WGTUNNEL_BOT_CLIENT_ID }}
+          private-key: ${{ secrets.WGTUNNEL_BOT_PRIVATE_KEY }}
+          owner: wgtunnel
+          repositories: ${{ matrix.repo }}
+
+      - uses: actions/checkout@v7
+        with:
+          repository: wgtunnel/${{ matrix.repo }}
+          token: ${{ steps.app-token.outputs.token }}
+          path: target
+
+      - name: Update Top Sponsors
+        run: node scripts/top-sponsors.mjs target/README.md
+
+      - uses: peter-evans/create-pull-request@v8.1.3
+        with:
+          path: target
+          token: ${{ steps.app-token.outputs.token }}
+          branch: top-sponsors
+          delete-branch: true
+          sign-commits: true
+          commit-message: 'docs: update top sponsors'
+          title: 'docs: update top sponsors'
+          body: Updated automatically from [wgtunnel/sponsors](https://github.com/wgtunnel/sponsors).
