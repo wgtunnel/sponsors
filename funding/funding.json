@@ -1,4 +1,12 @@
 {
   "issues": {},
-  "payments": {}
+  "payments": {
+    "ae605087a73d2a9ae427de16": {
+      "source": "kofi",
+      "amount": 3,
+      "currency": "USD",
+      "issue": null,
+      "at": "2026-11-30T07:51:44Z"
+    }
+  }
 }
