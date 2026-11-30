@@ -18,6 +18,7 @@ const TIERS = [
 const tierOf = (dollars) => TIERS.find((t) => dollars >= t.min)?.name
 const isMonthly = (s) => !s.isOneTime && s.monthlyDollars > 0
 const isPublic = (s) => s.privacyLevel !== 'PRIVATE'
+const isNameless = (sponsor) => sponsor.login.startsWith('~') && sponsor.name === sponsor.login
 // Logins are only unique per platform, so non-GitHub files are prefixed with theirs.
 const fileId = (s) => (s.provider === 'github' ? s.sponsor.login : `${s.provider}-${s.sponsor.login}`).toLowerCase()
 
@@ -59,6 +60,8 @@ export default defineConfig({
     if (provider !== 'liberapay') return sponsors
     return sponsors.map((s) => ({
       ...s,
+      // Accounts with no username or display name only have a "~<id>" placeholder.
+      sponsor: isNameless(s.sponsor) ? { ...s.sponsor, name: 'Liberapay patron' } : s.sponsor,
       monthlyDollars: Number.isFinite(s.monthlyDollars) ? Math.max(3, Math.round(s.monthlyDollars)) : 3,
     }))
   },
@@ -75,6 +78,7 @@ export default defineConfig({
         tier: tierOf(s.monthlyDollars),
         provider: s.provider,
         id: fileId(s),
+        ...(s.provider === 'liberapay' && s.sponsor.login.startsWith('~') && s.sponsor.name === 'Liberapay patron' && { anonymous: true }),
       }))
     mkdirSync('output', { recursive: true })
     rmSync('output/top', { recursive: true, force: true })
