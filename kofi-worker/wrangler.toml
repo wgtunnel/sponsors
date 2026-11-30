@@ -4,4 +4,6 @@ compatibility_date = "2026-11-01"
 
 # Secrets (set with `npx wrangler secret put <NAME>`):
 #   KOFI_VERIFICATION_TOKEN  from https://ko-fi.com/manage/webhooks
-#   GITHUB_DISPATCH_TOKEN    fine-grained token for wgtunnel/sponsors, Contents: read and write
+#   GITHUB_APP_CLIENT_ID     the WG Tunnel bot's client ID
+#   GITHUB_APP_PRIVATE_KEY   a bot private key converted to PKCS#8:
+#                            openssl pkcs8 -topk8 -nocrypt -in bot.pem -out bot-pkcs8.pem

@@ -3,6 +3,12 @@
 // never the donor's name, email or message.
 
 const REPOS = ['android', 'desktop', 'core']
+const GITHUB_API = 'https://api.github.com'
+const GITHUB_HEADERS = {
+  Accept: 'application/vnd.github+json',
+  'User-Agent': 'wgtunnel-kofi-worker',
+  'X-GitHub-Api-Version': '2022-11-28',
+}
 
 function parseIssue(message) {
   if (!message) return null
@@ -21,6 +27,38 @@ function tokensMatch(a, b) {
   return left.byteLength === right.byteLength && crypto.subtle.timingSafeEqual(left, right)
 }
 
+const base64url = (bytes) =>
+  btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
+
+// Signs a short-lived app JWT with the bot's private key (PKCS#8 PEM).
+async function appJwt(clientId, privateKeyPem) {
+  const der = Uint8Array.from(atob(privateKeyPem.replace(/-----[^-]+-----|\s/g, '')), (c) => c.charCodeAt(0))
+  const key = await crypto.subtle.importKey('pkcs8', der, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, [
+    'sign',
+  ])
+  const now = Math.floor(Date.now() / 1000)
+  const encode = (value) => base64url(new TextEncoder().encode(JSON.stringify(value)))
+  const unsigned = `${encode({ alg: 'RS256', typ: 'JWT' })}.${encode({ iat: now - 60, exp: now + 540, iss: clientId })}`
+  const signature = await crypto.subtle.sign('RSASSA-PKCS1-v1_5', key, new TextEncoder().encode(unsigned))
+  return `${unsigned}.${base64url(signature)}`
+}
+
+// A one-hour bot token limited to wgtunnel/sponsors, enough to send a repository_dispatch.
+async function botToken(env) {
+  const jwt = await appJwt(env.GITHUB_APP_CLIENT_ID, env.GITHUB_APP_PRIVATE_KEY)
+  const headers = { ...GITHUB_HEADERS, Authorization: `Bearer ${jwt}` }
+  const installation = await fetch(`${GITHUB_API}/repos/wgtunnel/sponsors/installation`, { headers })
+  if (!installation.ok) throw new Error(`installation lookup failed: ${installation.status}`)
+  const { id } = await installation.json()
+  const res = await fetch(`${GITHUB_API}/app/installations/${id}/access_tokens`, {
+    method: 'POST',
+    headers: { ...headers, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ repositories: ['sponsors'], permissions: { contents: 'write' } }),
+  })
+  if (!res.ok) throw new Error(`token request failed: ${res.status}`)
+  return (await res.json()).token
+}
+
 export default {
   async fetch(request, env) {
     if (request.method !== 'POST') return new Response('Not found', { status: 404 })
@@ -35,21 +73,24 @@ export default {
       return new Response('Unauthorized', { status: 401 })
     }
 
-    // One-time donations, and the first payment of a monthly donation, can fund a feature.
-    // Renewals are general support.
+    // One-time tips, and the first payment of a monthly donation, can fund a feature.
+    // Renewals are general support. Ko-fi used to call tips "Donation".
     const counts =
-      data.type === 'Donation' || (data.type === 'Subscription' && data.is_first_subscription_payment)
+      data.type === 'Tip' ||
+      data.type === 'Donation' ||
+      (data.type === 'Subscription' && data.is_first_subscription_payment)
     if (!counts || !data.kofi_transaction_id) return new Response('OK')
 
-    const res = await fetch('https://api.github.com/repos/wgtunnel/sponsors/dispatches', {
+    let token
+    try {
+      token = await botToken(env)
+    } catch (error) {
+      console.error(String(error))
+      return new Response('Forwarding failed', { status: 502 })
+    }
+    const res = await fetch(`${GITHUB_API}/repos/wgtunnel/sponsors/dispatches`, {
       method: 'POST',
-      headers: {
-        Authorization: `Bearer ${env.GITHUB_DISPATCH_TOKEN}`,
-        Accept: 'application/vnd.github+json',
-        'User-Agent': 'wgtunnel-kofi-worker',
-        'X-GitHub-Api-Version': '2022-11-28',
-        'Content-Type': 'application/json',
-      },
+      headers: { ...GITHUB_HEADERS, Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
         event_type: 'kofi-payment',
         client_payload: {
