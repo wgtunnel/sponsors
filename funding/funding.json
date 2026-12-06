@@ -47,6 +47,13 @@
       "currency": "USD",
       "issue": null,
       "at": "2026-12-04T12:36:52Z"
+    },
+    "965f435631a98aff5514d5cd": {
+      "source": "kofi",
+      "amount": 3,
+      "currency": "USD",
+      "issue": null,
+      "at": "2026-12-06T19:07:00Z"
     }
   }
 }
