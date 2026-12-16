@@ -61,6 +61,15 @@
       "id": "liberapay-cephalopod"
     },
     {
+      "name": "vaupo",
+      "login": "vaupo",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/37484159??s=160&d=404",
+      "url": "https://liberapay.com/vaupo",
+      "tier": "Supporter",
+      "provider": "liberapay",
+      "id": "liberapay-vaupo"
+    },
+    {
       "name": "Danny Wareham",
       "login": "2civics",
       "avatarUrl": "https://avatars.githubusercontent.com/u/70902874?u=115ebdcb77381e0e2c7a33420c00b19f04f1096e&v=4",
