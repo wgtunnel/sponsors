@@ -71,6 +71,15 @@
       "id": "liberapay-cephalopod"
     },
     {
+      "name": "CoffeeFish",
+      "login": "CoffeeFish",
+      "avatarUrl": "",
+      "url": "https://liberapay.com/CoffeeFish",
+      "tier": "Supporter",
+      "provider": "liberapay",
+      "id": "liberapay-coffeefish"
+    },
+    {
       "name": "El Burro",
       "login": "coro1404",
       "avatarUrl": "https://avatars.githubusercontent.com/u/78205178?u=e3a840370e49724b35a1bd8fd30607cdbabcc95b&v=4",
@@ -189,15 +198,6 @@
       "tier": "Supporter",
       "provider": "liberapay",
       "id": "liberapay-spaetz"
-    },
-    {
-      "name": "CoffeeFish",
-      "login": "CoffeeFish",
-      "avatarUrl": "",
-      "url": "https://liberapay.com/CoffeeFish",
-      "tier": "Supporter",
-      "provider": "liberapay",
-      "id": "liberapay-coffeefish"
     }
   ]
 }
