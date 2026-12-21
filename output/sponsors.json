@@ -16,6 +16,16 @@
       "id": "blancvpn"
     },
     {
+      "name": "Liberapay patron",
+      "login": "~1937554",
+      "avatarUrl": "https://seccdn.libravatar.org/avatar/794c23cf2741c7fe1d952b1c8698f8d4?s=160&d=404&=1",
+      "url": "https://liberapay.com/~1937554",
+      "tier": "Backer",
+      "provider": "liberapay",
+      "id": "liberapay-~1937554",
+      "anonymous": true
+    },
+    {
       "name": "Robert",
       "login": "zarlock81",
       "avatarUrl": "https://avatars.githubusercontent.com/u/214733280?u=d3785b3162af20008ec22da445a30d6ae5ef0fc0&v=4",
