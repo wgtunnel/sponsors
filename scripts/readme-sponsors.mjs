@@ -60,7 +60,7 @@ const ROWS = [
 function sponsorsBlock() {
   const rows = ROWS.map((r) => ({ ...r, links: inTier(r.tier).map(r.link) })).filter((r) => r.links.length)
   return rows
-    .map((r) => ['<p align="center">', `  <b>${r.label}</b>`, '  <br />', ...r.links.map((l) => `  ${l}`), '</p>'].join('\n'))
+    .map((r) => ['<p align="center">', `  <b>${r.label}</b>`, '  <br />', '  <br />', ...r.links.map((l) => `  ${l}`), '</p>'].join('\n'))
     .join('\n\n')
 }
 
