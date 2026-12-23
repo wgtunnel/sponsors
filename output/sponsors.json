@@ -90,6 +90,15 @@
       "id": "liberapay-coffeefish"
     },
     {
+      "name": "Manuel Feller",
+      "login": "ManuelFeller",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/14804960?u=5ec27abd066b0cd56e61677fd44b33a832f8a805&v=4",
+      "url": "https://github.com/ManuelFeller",
+      "tier": "Supporter",
+      "provider": "github",
+      "id": "manuelfeller"
+    },
+    {
       "name": "El Burro",
       "login": "coro1404",
       "avatarUrl": "https://avatars.githubusercontent.com/u/78205178?u=e3a840370e49724b35a1bd8fd30607cdbabcc95b&v=4",
