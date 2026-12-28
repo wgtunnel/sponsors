@@ -282,6 +282,13 @@
       "currency": "USD",
       "issue": "android#207",
       "at": "2026-12-28T08:30:28Z"
+    },
+    "7316d67ec00898ed2494dc8b": {
+      "source": "kofi",
+      "amount": 20,
+      "currency": "USD",
+      "issue": null,
+      "at": "2026-12-28T22:16:50Z"
     }
   }
 }
