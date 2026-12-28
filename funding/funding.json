@@ -3,6 +3,10 @@
     "android#1613": {
       "goal": null,
       "commentId": 7272445855
+    },
+    "android#207": {
+      "goal": null,
+      "commentId": 8145514224
     }
   },
   "payments": {
@@ -276,7 +280,7 @@
       "source": "kofi",
       "amount": 20,
       "currency": "USD",
-      "issue": null,
+      "issue": "android#207",
       "at": "2026-12-28T08:30:28Z"
     }
   }
